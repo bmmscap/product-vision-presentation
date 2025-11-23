@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Partnership to Product Vision - Presentation</title>
+    <style>
+        :root {
+            /* Color Palette */
+            --color-primary: #1e3a5f;
+            --color-secondary: #2c5f8d;
+            --color-accent: #d4a024;
+            --color-accent-orange: #e67e22;
+            --color-white: #ffffff;
+            --color-light-bg: #f8f9fa;
+            --color-text: #1e3a5f;
+            --color-text-light: #ffffff;
+            --color-border: rgba(255, 255, 255, 0.2);
+            
+            /* Spacing */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            
+            /* Typography */
+            --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-family);
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5f8d 100%);
+            color: var(--color-text);
+            overflow: hidden;
+            height: 100vh;
+        }
+        
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        .slides-wrapper {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-lg);
+        }
+        
+        .slide {
+            position: absolute;
+            width: 90%;
+            max-width: 1200px;
+            height: 85%;
+            background: var(--color-white);
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: var(--space-xl);
+            opacity: 0;
+            transform: translateX(100%);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            position: relative;
+        }
+        
+        .slide.prev {
+            transform: translateX(-100%);
+        }
+        
+        /* Title Slide */
+        .slide.title-slide {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5f8d 100%);
+            color: var(--color-white);
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .slide.title-slide h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            line-height: 1.2;
+        }
+        
+        .slide.title-slide .subtitle {
+            font-size: 1.8rem;
+            font-weight: 300;
+            margin-bottom: var(--space-lg);
+            opacity: 0.95;
+        }
+        
+        .slide.title-slide .tagline {
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: var(--color-accent);
+            margin-top: var(--space-xl);
+            font-style: italic;
+        }
+        
+        /* Standard Slide Title */
+        .slide-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-sm);
+            border-bottom: 4px solid var(--color-accent);
+        }
+        
+        .slide-intro {
+            font-size: 1.2rem;
+            color: var(--color-secondary);
+            margin-bottom: var(--space-md);
+            font-style: italic;
+        }
+        
+        /* Bullet Points */
+        .bullet-list {
+            list-style: none;
+            margin: var(--space-md) 0;
+        }
+        
+        .bullet-list li {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            margin-bottom: var(--space-sm);
+            padding-left: var(--space-lg);
+            position: relative;
+            color: var(--color-text);
+        }
+        
+        .bullet-list li::before {
+            content: '●';
+            color: var(--color-accent);
+            font-size: 1.2rem;
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Two Column Layout */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-lg);
+            margin-top: var(--space-md);
+        }
+        
+        .column {
+            background: var(--color-light-bg);
+            padding: var(--space-md);
+            border-radius: 8px;
+            border-left: 4px solid var(--color-accent);
+        }
+        
+        .column h3 {
+            font-size: 1.3rem;
+            color: var(--color-primary);
+            margin-bottom: var(--space-xs);
+            font-weight: 600;
+        }
+        
+        .column .experience {
+            font-size: 1rem;
+            color: var(--color-secondary);
+            margin-bottom: var(--space-sm);
+            font-weight: 500;
+        }
+        
+        .column .subtitle-text {
+            font-size: 0.95rem;
+            color: var(--color-secondary);
+            margin-bottom: var(--space-sm);
+        }
+        
+        .column ul {
+            list-style: none;
+            margin-top: var(--space-sm);
+        }
+        
+        .column li {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: var(--space-xs);
+            padding-left: var(--space-sm);
+            position: relative;
+            color: var(--color-text);
+        }
+        
+        .column li::before {
+            content: '▸';
+            color: var(--color-accent);
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Sections */
+        .section {
+            margin-bottom: var(--space-lg);
+        }
+        
+        .section h3 {
+            font-size: 1.4rem;
+            color: var(--color-primary);
+            margin-bottom: var(--space-sm);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section h3::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--color-accent);
+            border-radius: 50%;
+            margin-right: var(--space-xs);
+        }
+        
+        .section ul {
+            list-style: none;
+            margin-left: var(--space-md);
+        }
+        
+        .section li {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: var(--space-xs);
+            padding-left: var(--space-md);
+            position: relative;
+            color: var(--color-text);
+        }
+        
+        .section li::before {
+            content: '•';
+            color: var(--color-accent);
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Verticals Grid */
+        .verticals-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-sm);
+            margin: var(--space-md) 0;
+        }
+        
+        .vertical-item {
+            background: var(--color-light-bg);
+            padding: var(--space-sm);
+            border-radius: 8px;
+            border-left: 3px solid var(--color-accent);
+            font-size: 1rem;
+            color: var(--color-text);
+        }
+        
+        .vertical-item strong {
+            color: var(--color-primary);
+            display: block;
+            margin-bottom: 4px;
+        }
+        
+        /* Revenue Streams */
+        .revenue-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-md);
+            margin-top: var(--space-md);
+        }
+        
+        .revenue-item {
+            background: var(--color-light-bg);
+            padding: var(--space-md);
+            border-radius: 8px;
+            border-left: 4px solid var(--color-accent);
+        }
+        
+        .revenue-item h3 {
+            font-size: 1.2rem;
+            color: var(--color-primary);
+            margin-bottom: var(--space-xs);
+            font-weight: 600;
+        }
+        
+        .revenue-item .amount {
+            font-size: 1.4rem;
+            color: var(--color-accent);
+            font-weight: 700;
+            margin-bottom: var(--space-xs);
+        }
+        
+        .revenue-item .description {
+            font-size: 0.95rem;
+            color: var(--color-secondary);
+        }
+        
+        /* Phases */
+        .phases {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-md);
+            margin: var(--space-md) 0;
+        }
+        
+        .phase {
+            background: var(--color-light-bg);
+            padding: var(--space-md);
+            border-radius: 8px;
+            border-top: 4px solid var(--color-accent);
+        }
+        
+        .phase h3 {
+            font-size: 1.3rem;
+            color: var(--color-primary);
+            margin-bottom: var(--space-xs);
+            font-weight: 600;
+        }
+        
+        .phase .timeline {
+            font-size: 0.95rem;
+            color: var(--color-accent-orange);
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+        }
+        
+        .phase ul {
+            list-style: none;
+        }
+        
+        .phase li {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: var(--space-xs);
+            padding-left: var(--space-sm);
+            position: relative;
+            color: var(--color-text);
+        }
+        
+        .phase li::before {
+            content: '✓';
+            color: var(--color-accent);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        /* Flywheel */
+        .flywheel {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5f8d 100%);
+            color: var(--color-white);
+            padding: var(--space-md);
+            border-radius: 8px;
+            margin-top: var(--space-md);
+        }
+        
+        .flywheel h3 {
+            font-size: 1.3rem;
+            margin-bottom: var(--space-sm);
+            color: var(--color-accent);
+        }
+        
+        .flywheel ul {
+            list-style: none;
+        }
+        
+        .flywheel li {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: var(--space-xs);
+            padding-left: var(--space-md);
+            position: relative;
+        }
+        
+        .flywheel li::before {
+            content: '→';
+            color: var(--color-accent);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5f8d 100%);
+            color: var(--color-white);
+            padding: var(--space-lg);
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: var(--space-lg);
+        }
+        
+        /* Navigation Controls */
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: var(--space-md);
+            background: rgba(30, 58, 95, 0.95);
+            gap: var(--space-lg);
+        }
+        
+        .nav-button {
+            background: var(--color-accent);
+            color: var(--color-primary);
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: var(--font-family);
+        }
+        
+        .nav-button:hover:not(:disabled) {
+            background: var(--color-accent-orange);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .nav-button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        
+        .slide-counter {
+            color: var(--color-white);
+            font-size: 1rem;
+            font-weight: 500;
+            min-width: 100px;
+            text-align: center;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .slide-title {
+                font-size: 2rem;
+            }
+            
+            .slide.title-slide h1 {
+                font-size: 2.5rem;
+            }
+            
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+            
+            .revenue-list,
+            .phases,
+            .verticals-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .slides-wrapper {
+                padding: var(--space-sm);
+            }
+            
+            .slide {
+                width: 95%;
+                padding: var(--space-md);
+            }
+            
+            .slide-title {
+                font-size: 1.5rem;
+            }
+            
+            .slide.title-slide h1 {
+                font-size: 2rem;
+            }
+            
+            .slide.title-slide .subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .bullet-list li {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="slides-wrapper">
+            <!-- Slide 1: Title Slide -->
+            <div class="slide title-slide active" data-slide="1">
+                <h1>From Partnership to Product Vision</h1>
+                <div class="subtitle">The Institutional Standard for AI-Powered Media Transformation</div>
+                <div class="tagline">Influence requires infrastructure</div>
+            </div>
+            
+            <!-- Slide 2: Unrivaled Leadership -->
+            <div class="slide" data-slide="2">
+                <h2 class="slide-title">Unrivaled Leadership for AI-Powered Media Transformation</h2>
+                <ul class="bullet-list">
+                    <li>50 years combined leadership across Bloomberg, CNBC, and NBC News</li>
+                    <li>Award-winning founders with strategic expertise and crisis management</li>
+                    <li>Institutional credibility delivering real-world outcomes for NYSE, Fortune 500</li>
+                    <li>Convergence of media authority with cutting-edge AI innovation</li>
+                    <li>Proven track record in highest-stakes environments</li>
+                </ul>
+            </div>
+            
+            <!-- Slide 3: Unique Partnership -->
+            <div class="slide" data-slide="3">
+                <h2 class="slide-title">The Power of Unique Partnership</h2>
+                <div class="two-column">
+                    <div class="column">
+                        <h3>Co-Founder &amp; Strategic Advisor</h3>
+                        <div class="experience">30+ years Bloomberg Global Managing Director</div>
+                        <strong>Expertise:</strong>
+                        <ul>
+                            <li>AI strategy &amp; digital transformation</li>
+                            <li>Content architecture for institutions</li>
+                            <li>Crisis navigation</li>
+                        </ul>
+                        <strong style="margin-top: 12px; display: block;">Awards:</strong>
+                        <ul>
+                            <li>AIB TV Channel of the Year</li>
+                            <li>Asia TV Awards Best Newscast</li>
+                            <li>Silver World Medal</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>Co-Founder &amp; Managing Director</h3>
+                        <div class="experience">27 years CNBC as Managing Director &amp; Executive Editor</div>
+                        <div class="subtitle-text">SVP &amp; Managing Director of Live Events, NBC News</div>
+                        <strong>Expertise:</strong>
+                        <ul>
+                            <li>Newsroom leadership</li>
+                            <li>Live event strategy &amp; revenue generation</li>
+                            <li>Executive access &amp; relationship building</li>
+                            <li>Crisis management</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 4: Institutional Standard -->
+            <div class="slide" data-slide="4">
+                <h2 class="slide-title">Institutional Standard: Trust, Access, Innovation</h2>
+                <div class="section">
+                    <h3>Institutional Trust Across Top Newsrooms</h3>
+                    <ul>
+                        <li>50+ years earning trust at Bloomberg, CNBC, NBC News</li>
+                        <li>Names that open doors from NYSE to Fortune 500 C-suites</li>
+                        <li>Institutional credibility across global financial media</li>
+                    </ul>
+                </div>
+                <div class="section">
+                    <h3>Principal-Led Advisory</h3>
+                    <ul>
+                        <li>Founder-led advisory, never delegated to junior teams</li>
+                        <li>Hands-on leadership with proven track record</li>
+                        <li>Real-world outcomes, not theoretical frameworks</li>
+                    </ul>
+                </div>
+                <div class="section">
+                    <h3>Fusion of Excellence</h3>
+                    <ul>
+                        <li>Builder, operator, innovator credentials</li>
+                        <li>Impossible to replicate combination of trust and innovation</li>
+                        <li>Market authority meets operational excellence</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Slide 5: Strategic Vision -->
+            <div class="slide" data-slide="5">
+                <h2 class="slide-title">Strategic Vision—A Compound Business Ecosystem</h2>
+                <p class="slide-intro">Interconnected ecosystem where each venture amplifies others</p>
+                <div class="verticals-grid">
+                    <div class="vertical-item"><strong>1. Consulting</strong>Media strategy &amp; digital transformation</div>
+                    <div class="vertical-item"><strong>2. Technology</strong>AI content systems &amp; automation workflows</div>
+                    <div class="vertical-item"><strong>3. Content</strong>Premium video &amp; branded content production</div>
+                    <div class="vertical-item"><strong>4. Training</strong>Executive education &amp; certification</div>
+                    <div class="vertical-item"><strong>5. Analytics</strong>Global media intelligence platform</div>
+                    <div class="vertical-item"><strong>6. Thought Leadership</strong>Keynotes &amp; media appearances</div>
+                    <div class="vertical-item"><strong>7. Premium Studio</strong>Investor-grade production</div>
+                </div>
+                <div class="section" style="margin-top: 24px;">
+                    <h3>Market Positioning</h3>
+                    <ul>
+                        <li><strong>Revenue Range:</strong> $2M - $10M+ annually at full scale</li>
+                        <li>Cross-selling synergies across all business lines</li>
+                        <li>Scalable model: Start with consulting, reinvest into recurring revenue</li>
+                        <li>First-mover advantage in AI-powered media</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Slide 6: AI Transformation Advisory -->
+            <div class="slide" data-slide="6">
+                <h2 class="slide-title">AI Transformation Advisory &amp; Market Intelligence</h2>
+                <div class="section">
+                    <h3>AI Transformation Advisory</h3>
+                    <ul>
+                        <li>Chief AI officer strategy development</li>
+                        <li>Crisis navigation and scenario planning</li>
+                        <li>Digital transformation roadmaps &amp; AI integration</li>
+                        <li>Newsroom optimization and content architecture</li>
+                    </ul>
+                </div>
+                <div class="section">
+                    <h3>Market Intelligence</h3>
+                    <ul>
+                        <li>Proprietary content intelligence frameworks</li>
+                        <li>Custom intelligence briefings for institutional investors</li>
+                        <li>Sharp macro commentary rooted in real data</li>
+                        <li>Event franchises generating seven-figure revenue</li>
+                    </ul>
+                </div>
+                <div class="section">
+                    <h3>Content Systems</h3>
+                    <ul>
+                        <li>Multi-channel content workflows</li>
+                        <li>Revenue-generating live events</li>
+                        <li>Data flywheel informing strategy</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Slide 7: Revenue Model -->
+            <div class="slide" data-slide="7">
+                <h2 class="slide-title">Ecosystem Revenue Model</h2>
+                <div class="revenue-list">
+                    <div class="revenue-item">
+                        <h3>Fractional C-Suite Advisory</h3>
+                        <div class="amount">$200K-$500K/year</div>
+                        <div class="description">White-label strategic consulting</div>
+                    </div>
+                    <div class="revenue-item">
+                        <h3>Content Systems SaaS</h3>
+                        <div class="amount">$50K-$200K/mo</div>
+                        <div class="description">Automation workflows for newsrooms</div>
+                    </div>
+                    <div class="revenue-item">
+                        <h3>Premium Studio</h3>
+                        <div class="amount">$100K-$300K/project</div>
+                        <div class="description">Investor-grade video production</div>
+                    </div>
+                    <div class="revenue-item">
+                        <h3>Leadership Academy</h3>
+                        <div class="amount">$5K-$15K/participant</div>
+                        <div class="description">Executive training programs</div>
+                    </div>
+                    <div class="revenue-item">
+                        <h3>Analytics Platform</h3>
+                        <div class="amount">$50-$500/mo</div>
+                        <div class="description">Media intelligence subscriptions</div>
+                    </div>
+                    <div class="revenue-item">
+                        <h3>Thought Leadership</h3>
+                        <div class="amount">$10K-$50K/keynote</div>
+                        <div class="description">Speaking &amp; media appearances</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 8: Competitive Moat -->
+            <div class="slide" data-slide="8">
+                <h2 class="slide-title">Competitive Moat</h2>
+                <div class="section">
+                    <h3>Unique Founder Trust &amp; Access</h3>
+                    <ul>
+                        <li>50+ years earning trust across Bloomberg, CNBC, NBC</li>
+                        <li>Deep relationships opening doors from NYSE to global C-suites</li>
+                        <li>Access and credibility impossible to replicate</li>
+                    </ul>
+                </div>
+                <div class="section">
+                    <h3>Innovation Under High-Stakes Pressure</h3>
+                    <ul>
+                        <li>Built agentic systems and managed global newsrooms</li>
+                        <li>Delivered under highest-stakes conditions</li>
+                        <li>Crisis management expertise spanning decades</li>
+                    </ul>
+                </div>
+                <div class="section">
+                    <h3>Leadership &amp; Product Architecture</h3>
+                    <ul>
+                        <li>Technical expertise meets institutional authority</li>
+                        <li>Superior product-market fit from industry expertise</li>
+                        <li>The more visible, the stronger the advantage</li>
+                    </ul>
+                </div>
+                <div class="section">
+                    <h3>The Flywheel Effect</h3>
+                    <ul>
+                        <li>Cross-selling: Consulting clients need AI systems, video, training</li>
+                        <li>Data flywheel: Platform insights inform consulting strategies</li>
+                        <li>Authority building: Thought leadership drives leads across all verticals</li>
+                        <li>Value per relationship: $500K-$1M+ natural upsell pathways</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Slide 9: Implementation Roadmap -->
+            <div class="slide" data-slide="9">
+                <h2 class="slide-title">Strategic Implementation Roadmap</h2>
+                <div class="phases">
+                    <div class="phase">
+                        <div class="timeline">Next 90 Days</div>
+                        <h3>Phase 1: Foundation</h3>
+                        <ul>
+                            <li>Launch fractional C-Suite advisory</li>
+                            <li>Develop initial AI content prototypes</li>
+                            <li>Secure executive speaking engagements</li>
+                            <li>Build consulting client pipeline</li>
+                        </ul>
+                    </div>
+                    <div class="phase">
+                        <div class="timeline">Months 4-12</div>
+                        <h3>Phase 2: Scale</h3>
+                        <ul>
+                            <li>Launch Global Media Intelligence analytics platform</li>
+                            <li>Onboard beta subscribers to SaaS services</li>
+                            <li>Expand premium studio capabilities</li>
+                            <li>Develop Media Leadership Academy curriculum</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="flywheel">
+                    <h3>Ecosystem Flywheel</h3>
+                    <ul>
+                        <li>Clients cross-sell across all services</li>
+                        <li>Consulting revenue reinvests into platform and education</li>
+                        <li>Speaking engagements generate leads across all verticals</li>
+                        <li>Data insights from platform inform advisory services</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Slide 10: Conclusion -->
+            <div class="slide" data-slide="10">
+                <h2 class="slide-title">Conclusion</h2>
+                <div class="section">
+                    <h3>Not Just a Business—Strategic Ecosystem for Compound Growth</h3>
+                    <p style="margin-left: 24px; font-size: 1rem; color: var(--color-secondary); margin-top: 8px;">Market leadership in AI-powered media transformation</p>
+                </div>
+                <div class="section">
+                    <h3>Competitive Advantages That Scale</h3>
+                    <ul>
+                        <li>Impossible to replicate founder credibility and access</li>
+                        <li>Principal-led advisory ensuring premium quality</li>
+                        <li>Seven revenue verticals creating diversification</li>
+                        <li>Scalable model from high-touch to recurring SaaS</li>
+                    </ul>
+                </div>
+                <div class="section">
+                    <h3>Vision Forward</h3>
+                    <ul>
+                        <li>Forefront of media industry's next evolution</li>
+                        <li>Compound growth through strategic ecosystem</li>
+                        <li>Measurable outcomes across all ventures</li>
+                        <li>Infrastructure for influence in AI era</li>
+                    </ul>
+                </div>
+                <div class="cta">Ready to transform the media industry through AI-powered innovation?</div>
+            </div>
+        </div>
+        
+        <!-- Navigation Controls -->
+        <div class="controls">
+            <button class="nav-button" id="prevBtn" onclick="navigateSlide(-1)">← Previous</button>
+            <div class="slide-counter">
+                <span id="currentSlide">1</span> / <span id="totalSlides">10</span>
+            </div>
+            <button class="nav-button" id="nextBtn" onclick="navigateSlide(1)">Next →</button>
+        </div>
+    </div>
+    
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const currentSlideSpan = document.getElementById('currentSlide');
+        
+        function showSlide(index) {
+            // Remove active class from all slides
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active', 'prev');
+                if (i < index) {
+                    slide.classList.add('prev');
+                }
+            });
+            
+            // Add active class to current slide
+            slides[index].classList.add('active');
+            
+            // Update slide counter
+            currentSlideSpan.textContent = index + 1;
+            
+            // Update button states
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === totalSlides - 1;
+        }
+        
+        function navigateSlide(direction) {
+            const newIndex = currentSlideIndex + direction;
+            if (newIndex >= 0 && newIndex < totalSlides) {
+                currentSlideIndex = newIndex;
+                showSlide(currentSlideIndex);
+            }
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                navigateSlide(-1);
+            } else if (e.key === 'ArrowRight') {
+                navigateSlide(1);
+            }
+        });
+        
+        // Initialize
+        showSlide(currentSlideIndex);
+    </script>
+</body>
+</html>
